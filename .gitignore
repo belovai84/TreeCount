@@ -1,0 +1,56 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+*.spec
+*.zip
+*.log
+.DS_Store
+# Generated copy for the legacy launcher; regenerate with scripts/sync_legacy_bundle.py.
+TreeCount.app/Contents/Resources/python/
+# Local survey data, model weights, user results and secrets never belong in the repository.
+*.tif
+*.tiff
+*.las
+*.laz
+*.treecount
+*.geojson
+*.csv
+*.pdf
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+*.pem
+*.key
+upload/
+data/
+models/
+
+*.tcref
+# Private learned-model assets and training packets.
+*.tcdata
+*.tcmodel
+*.npz
+*.npy
+*.webp
+*.jpg
+*.jpeg
+
+# Private terrain training artifacts
+*.tcland
+*.tclmodel
+
+# Private image benchmark / notes.
+privat-test/
+
+# Explicit owner-approved demo pair only; all other GeoTIFFs remain ignored.
+!/examples/forest-demo/odm_orthophoto.tif
+!/examples/forest-demo/chm.tif

@@ -1,0 +1,39 @@
+#!/bin/bash
+# App code is embedded; runtime is independent of every previous TreeCount version.
+set -u
+unset PYTHONHOME PYTHONPATH VIRTUAL_ENV
+here="$(cd "$(dirname "$0")" && pwd -P)" || exit 1
+source "$here/runtime.sh"
+contents="$(cd "$here/.." && pwd -P)" || exit 1
+entry="$contents/Resources/python/treecount_v09.py"
+mkdir -p "$logdir" || exit 1
+log="$logdir/TreeCount.log"
+printf 'TreeCount 0.10.2\nBundle: %s\n' "$contents" > "$log"
+alert() {
+  printf '%s\n' "$1" >> "$log"
+  if [ -x /usr/bin/osascript ] && [ "${TREECOUNT_NO_DIALOGS:-0}" != 1 ]; then
+    /usr/bin/osascript - "$1" <<'APPLESCRIPT' >/dev/null 2>&1
+on run argv
+  display alert "TreeCount" message (item 1 of argv) as critical
+end run
+APPLESCRIPT
+  fi
+}
+if [ ! -f "$entry" ]; then
+  alert 'Programfilerna saknas. Packa upp den nya ZIP-filen igen. / Embedded program files missing. Extract the ZIP again.'
+  exit 2
+fi
+if ! runtime_ok; then
+  alert 'Första gången: dubbelklicka på Installera TreeCount.command i den uppackade mappen. Installationen behöver internet och Python 3.12 (3.11–3.13 stöds). Därefter startar appen offline. / First run: launch Installera TreeCount.command from the extracted folder.'
+  exit 3
+fi
+printf 'Interpreter: %s\nEntry: %s\n' "$python" "$entry" >> "$log"
+cd "$HOME" || exit 1
+export PYTHONDONTWRITEBYTECODE=1
+"$python" "$entry" >> "$log" 2>&1
+status=$?
+if [ "$status" -ne 0 ]; then
+  printf '\nExit status: %s\n' "$status" >> "$log"
+  alert 'TreeCount kunde inte starta. Se Library/Logs/TreeCount.log. / TreeCount failed to launch. See Library/Logs/TreeCount.log.'
+fi
+exit "$status"

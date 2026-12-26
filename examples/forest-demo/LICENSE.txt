@@ -1,0 +1,13 @@
+TreeCount example data — limited permission / begränsat tillstånd
+
+Copyright © 2026 the image owner / bildägaren.
+
+English: Permission is granted to download and use the orthophoto, canopy
+height model and preview in this folder solely as test data for TreeCount.
+The source code's MIT license does not apply to these example data files.
+All other rights are reserved. Do not attempt to identify the original site.
+
+Svenska: Tillstånd ges att ladda ner och använda ortofotot, höjdmodellen
+och förhandsvisningen i denna mapp endast som testdata för TreeCount.
+Källkodens MIT-licens gäller inte dessa exempeldatafiler. Övriga rättigheter
+förbehålls. Försök inte identifiera den ursprungliga platsen.

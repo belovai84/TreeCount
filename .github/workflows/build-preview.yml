@@ -1,0 +1,32 @@
+name: Build desktop preview
+# Deliberately manual. Produces test artifacts, not public Releases.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      QT_QPA_PLATFORM: offscreen
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libegl1 libgl1 libxkbcommon0
+      - run: python -m pip install ".[build]"
+      - run: python scripts/sync_legacy_bundle.py
+      - run: python -m unittest discover -v
+      - run: python scripts/build_desktop.py
+      # Preserve executable permissions and macOS symlinks in a tar archive.
+      - run: tar -czf TreeCount-preview.tar.gz -C dist .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TreeCount-${{ runner.os }}-${{ runner.arch }}-preview
+          path: TreeCount-preview.tar.gz
