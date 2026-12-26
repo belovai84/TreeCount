@@ -30,7 +30,12 @@ class GuiTest(unittest.TestCase):
             w=Window();w.show();self.app.processEvents()
             self.assertTrue(w.load_image(str(img)));self.app.processEvents()
             v=w.view;vp=v.viewport()
-            for _ in range(5):v.zoom_in()
+            # Drain deferred viewport/scrollbar layout before recording a drag
+            # baseline. Scrollbar style widths differ on macOS, Windows and Linux.
+            v.setFocus()
+            for _ in range(5):
+                v.zoom_in();self.app.processEvents()
+            self.app.processEvents()
             center=vp.rect().center()
             def mouse(typ,pos,button,held):
                 e=QMouseEvent(typ,QPointF(pos),QPointF(vp.mapToGlobal(pos)),button,held,Qt.NoModifier)
@@ -81,10 +86,16 @@ class GuiTest(unittest.TestCase):
             w.reverse_zoom.setChecked(False);s=scale();w.zoom_in_btn.click();self.assertGreater(scale(),s)
             s=scale();w.zoom_out_btn.click();self.assertLess(scale(),s)
             # Zoom keeps the scene coordinate beneath a noncentral pointer when both axes scroll.
-            for _ in range(5):v.zoom_in()
+            for _ in range(5):
+                v.zoom_in();self.app.processEvents()
+            self.app.processEvents()
+            self.assertGreater(v.horizontalScrollBar().maximum(),v.horizontalScrollBar().minimum())
+            self.assertGreater(v.verticalScrollBar().maximum(),v.verticalScrollBar().minimum())
             pos=QPoint(vp.width()//3,vp.height()//3);before=v.mapToScene(pos)
             wheel((0,0),(0,120),Qt.ScrollPhase.NoScrollPhase,pos)
-            after=v.mapToScene(pos);self.assertLess((after-before).manhattanLength(),4)
+            # Anchor error is measured in logical viewport pixels, not source
+            # pixels (which change meaning with the magnification).
+            self.assertLessEqual((v.mapFromScene(before)-pos).manhattanLength(),2)
             # Native pinch, if delivered by Qt, changes magnification in the proper direction.
             pos=vp.rect().center();s=scale()
             e=QNativeGestureEvent(Qt.NativeGestureType.ZoomNativeGesture,QPointingDevice.primaryPointingDevice(),2,QPointF(pos),QPointF(pos),QPointF(vp.mapToGlobal(pos)),.15,QPointF(0,0))
