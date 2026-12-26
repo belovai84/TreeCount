@@ -51,6 +51,10 @@ class GuiTest(unittest.TestCase):
             # Drag back to start, then release: still no edit.
             press();move(end);move(center);release();self.assertEqual(w.points,[])
             press();self.assertEqual(w.points,[]);release();self.assertEqual(len(w.points),1);self.assertEqual(w.manual,1)
+            # Showing tree info must not shift the selected cross away from
+            # the pointer, even when the selection label changes the layout.
+            p=w.points[0]
+            self.assertLessEqual((v.mapFromScene(QPointF(p.x,p.y))-center).manhattanLength(),2)
             press(button=Qt.RightButton);release(button=Qt.RightButton);self.assertEqual(w.points,[]);self.assertEqual(w.manual,2)
             w.toggle_area()
             press();move(end);release(end);self.assertEqual(w.drawing,[]);self.assertEqual(w.manual,2)

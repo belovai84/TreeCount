@@ -122,7 +122,10 @@ class View(QGraphicsView):
         self.reverse_wheel=False
         self._pointer=None
         self.setTransformationAnchor(QGraphicsView.NoAnchor)
-        self.setResizeAnchor(QGraphicsView.AnchorViewCenter)
+        # Selection/status labels may resize the viewport after an edit.
+        # Keep the visible map origin stable rather than recentering underneath
+        # the user's pointer. The fit command still explicitly centres the map.
+        self.setResizeAnchor(QGraphicsView.NoAnchor)
         self.setRenderHint(QPainter.SmoothPixmapTransform,True)
     def fit_scale(self):
         r=self.sceneRect();v=self.viewport()
