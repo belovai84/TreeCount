@@ -2,6 +2,14 @@
 
 [Svenska](CHANGELOG.sv.md) | [English](CHANGELOG.md)
 
+## 0.10.3 — stabilitetsbeta
+
+- Behåll kartans position när trädinformation visas eller en markering ändras och informationsraden påverkar kartvyns höjd. Kartan centreras inte om under muspekaren.
+- Förbättra plattformsoberoende GUI-tester genom att invänta kartvyns layout och mäta zoomankaret i visningspixlar. Behåll kontrollerna att drag inte skapar träd och att högerklick tar bort vald markering.
+- Begär uttryckligen UTF-8 vid textextraktion i PDF-testerna; Windows kan ha en annan standardkodning. Själva rapportgenereringen är oförändrad bortsett från versionsnumret.
+- Stabilitetsfixarna klarade GitHub Actions-testmatrisen på macOS, Windows och Linux; sex tester hoppades över på Windows. Fristående paketering och oberoende validering av träffsäkerheten återstår.
+- Inga ändringar av RGB-, AI- eller CHM-algoritmer, beroenden, filformat eller offlineflöde.
+
 ## 0.10.2 — menyer och oberoende Mac-installation
 
 - Samla öppna/spara, referensräkning och lokal träning under Projekt; metoder under Analys; PDF, bild, CSV och GeoJSON under Export; lager och scrollriktning under Visa. Granskning, område och zoom ligger kvar vid kartan. Detektionsalgoritmer och privat pilotmarkmodell oförändrade.

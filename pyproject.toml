@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "treecount-desktop"
-version = "0.10.2"
+version = "0.10.3"
 description = "Local desktop tree inventory from drone orthophotos and optional canopy height models"
 readme = "README.md"
 license = {file = "LICENSE"}

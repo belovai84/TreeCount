@@ -6,7 +6,7 @@
 
 TreeCount är ett experimentellt skrivbordsprogram på svenska och engelska för att hitta synliga trädkronor, granska markeringar och skapa inventeringsrapporter. Grundfunktionerna fungerar utan QGIS, insticksprogram, molnkonto eller API-nyckel.
 
-**Version 0.10.2 — kandidat för publik beta.** Trädantal är uppskattningar av synliga kronor, inte fältverifierade stamantal.
+**Version 0.10.3 — kandidat för publik beta.** Trädantal är uppskattningar av synliga kronor, inte fältverifierade stamantal.
 
 ## Funktioner
 
@@ -110,7 +110,7 @@ python scripts/sync_legacy_bundle.py
 python -m unittest discover -v
 ```
 
-Mac-teststartaren innehåller genererade kopior av Python-modulerna i roten. Ändra inte kopiorna. Källkodspaketet utesluter dem; återskapa med skriptet ovan. En GitHub Actions-testmatris för macOS, Windows och Linux är förberedd. Ett manuellt startat arbetsflöde bygger ett fristående paket och röktestar den paketerade körbara filen med syntetisk metrisk bild. Ingetdera har körts på GitHub ännu. Se [paketering](docs/packaging.sv.md) och [versionshistorik](CHANGELOG.sv.md). För bidrag se [CONTRIBUTING.sv.md](CONTRIBUTING.sv.md).
+Mac-teststartaren innehåller genererade kopior av Python-modulerna i roten. Ändra inte kopiorna. Källkodspaketet utesluter dem; återskapa med skriptet ovan. Stabilitetsfixarna inför version 0.10.3 har klarat [GitHub Actions-testmatrisen](https://github.com/belovai84/TreeCount/actions/runs/51963042220) på macOS, Windows och Linux. Ett manuellt startat arbetsflöde bygger ett fristående paket och röktestar den paketerade körbara filen med syntetisk metrisk bild. Det fristående förhandsbygget är fortfarande inte verifierat. Se [paketering](docs/packaging.sv.md) och [versionshistorik](CHANGELOG.sv.md). För bidrag se [CONTRIBUTING.sv.md](CONTRIBUTING.sv.md).
 
 ## Status och plan
 

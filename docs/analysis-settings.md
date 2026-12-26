@@ -1,4 +1,4 @@
-# Analysis methods and settings — TreeCount 0.10.2
+# Analysis methods and settings — TreeCount 0.10.3
 
 [English](analysis-settings.md) | [Svenska](analysis-settings.sv.md) | [README](../README.md)
 

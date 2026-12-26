@@ -4,7 +4,7 @@
 
 ## Svenska
 
-Ett gemensamt skogsutsnitt på cirka 20 × 20 meter (0,04 ha) för TreeCount v0.10.2. Använd samma yta för att jämföra bildbaserad och höjdbaserad analys.
+Ett gemensamt skogsutsnitt på cirka 20 × 20 meter (0,04 ha) för TreeCount v0.10.3. Använd samma yta för att jämföra bildbaserad och höjdbaserad analys.
 
 | Fil | Innehåll |
 | --- | --- |
@@ -33,7 +33,7 @@ Ett gemensamt skogsutsnitt på cirka 20 × 20 meter (0,04 ha) för TreeCount v0.
 
 ## English
 
-A shared forest crop of approximately 20 × 20 metres (0.04 ha) for TreeCount v0.10.2. Use the same area for comparing image-based and height-based analysis.
+A shared forest crop of approximately 20 × 20 metres (0.04 ha) for TreeCount v0.10.3. Use the same area for comparing image-based and height-based analysis.
 
 | File | Contents |
 | --- | --- |

@@ -1,4 +1,4 @@
-# Installera TreeCount v0.10.2 på Mac
+# Installera TreeCount v0.10.3 på Mac
 
 [Svenska](INSTALLERA.md) | [English](INSTALL.md) | [Svensk startsida](README.sv.md)
 

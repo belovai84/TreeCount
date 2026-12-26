@@ -2,6 +2,14 @@
 
 [English](CHANGELOG.md) | [Svenska](CHANGELOG.sv.md)
 
+## 0.10.3 — stability beta
+
+- Keep the map position stable when selecting or editing a tree changes the height of the details panel; the view no longer recentres underneath the pointer.
+- Improve cross-platform GUI regression tests by waiting for viewport layout and measuring zoom anchoring in viewport pixels. Retain the checks that dragging never adds a tree and that a right-click removes the selected marker.
+- Request UTF-8 explicitly when extracting PDF text in tests (Windows may use a different default encoding). The report generation itself is unchanged except for the version number.
+- The stability fixes passed the GitHub Actions test matrix on macOS, Windows and Linux; six tests on Windows were skipped. Native standalone packaging and independent tree-detection accuracy remain unverified.
+- No changes to the RGB, AI or CHM analysis algorithms, dependencies, file formats or offline workflow.
+
 ## 0.10.2 — menus and independent macOS setup
 
 - Group opening, saving projects, reference counts and local training under Project; methods under Analysis; PDF, image, CSV and GeoJSON under Export; overlays and scroll direction under View. Keep review, region and zoom controls beside the map. Do not change the detection algorithm or default private pilot terrain model.

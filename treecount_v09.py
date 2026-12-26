@@ -1,4 +1,4 @@
-"""TreeCount v0.10.2 — bilingual, local drone tree inventory."""
+"""TreeCount v0.10.3 — bilingual, local drone tree inventory."""
 import math
 import sys
 from statistics import median
@@ -408,7 +408,7 @@ class Window(QMainWindow):
     def register(self,widget,sv,en): self.labels.append((widget,sv,en)); return widget
     def mode_name(self,key): return {'CROWN':self.t('Kronsegmentering','Crown segmentation'),'AI3D':'AI + 3D','Hybrid':self.t('Hybrid (snabb)','Hybrid (fast)'),'3D':'3D','AI':self.t('AI (manuell skala)','AI (manual scale)'),'MULTI':self.t('AI (flera skalor)','AI (multi-scale)'),'DENSE':self.t('Tät skog (AI)','Dense forest (AI)'),'RGB':self.t('Kronanalys (bild, experimentell)','Crown analysis (RGB, experimental)')}[key]
     def translate(self):
-        self.setWindowTitle('TreeCount v0.10.2');
+        self.setWindowTitle('TreeCount v0.10.3');
         for i in range(self.profile.count()):
             key=self.profile.itemData(i);self.profile.setItemText(i,f'{self.profile_label(key)} ({PROFILES[key][0]:g} m+)')
         self.ref_save.setText(self.t('Spara manuell referensräkning','Save manual reference count'))

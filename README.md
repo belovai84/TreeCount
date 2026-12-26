@@ -6,7 +6,7 @@
 
 TreeCount is an experimental bilingual (English/Swedish) desktop application for finding visible tree crowns, reviewing detections and reporting an inventory. It is designed to work without QGIS, plugins, a cloud account or an API key.
 
-**Version 0.10.2 — public beta candidate.** Tree counts are estimates, not ground-verified stem counts.
+**Version 0.10.3 — public beta candidate.** Tree counts are estimates, not ground-verified stem counts.
 
 ## Features
 
@@ -111,7 +111,7 @@ python scripts/sync_legacy_bundle.py
 python -m unittest discover -v
 ```
 
-The Mac tester launcher contains generated copies of the root modules. Do not edit the embedded copies. The source-only archive excludes these copies; regenerate them with the script above. A GitHub Actions test matrix is prepared for macOS, Windows and Linux. A manually triggered desktop preview-build workflow builds a native bundle and now smoke-tests the frozen executable with fictional metric imagery. Neither has been executed on GitHub yet. See [packaging notes](docs/packaging.md) before distributing builds, and [change history](CHANGELOG.md). See [contribution guidelines](CONTRIBUTING.md).
+The Mac tester launcher contains generated copies of the root modules. Do not edit the embedded copies. The source-only archive excludes these copies; regenerate them with the script above. The [GitHub Actions test matrix](https://github.com/belovai84/TreeCount/actions/runs/51963042220) passed on macOS, Windows and Linux for the stability fixes preceding version 0.10.3. A manually triggered desktop preview-build workflow builds a native bundle and now smoke-tests the frozen executable with fictional metric imagery. The native preview-build workflow remains unverified. See [packaging notes](docs/packaging.md) before distributing builds, and [change history](CHANGELOG.md). See [contribution guidelines](CONTRIBUTING.md).
 
 ## Status and roadmap
 

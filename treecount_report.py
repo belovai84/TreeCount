@@ -44,7 +44,7 @@ def write_report(path,image,points,metrics,scoped,name,day,source,settings,manua
             c.circle(left+dx,H-dy,rad,stroke=0,fill=1)
         c.setStrokeColor(colors.HexColor('#e84a45'));c.setLineWidth(1.7)
         c.line(left+15,H-45,left+23,H-53);c.line(left+15,H-53,left+23,H-45)
-        txt(left+50,H-40,'TreeCount v0.10.2',12,True,'#e1f1e4');txt(left+50,H-64,title,21,True,'#ffffff')
+        txt(left+50,H-40,'TreeCount v0.10.3',12,True,'#e1f1e4');txt(left+50,H-64,title,21,True,'#ffffff')
         c.setStrokeColor(colors.HexColor('#dae4dd'));c.line(left,43,right,43)
         txt(left,29,'TreeCount  |  '+str(day),8,False,MUTED)
         fill(MUTED);c.setFont('Helvetica',8);c.drawRightString(right,29,f'{page} / 2')
